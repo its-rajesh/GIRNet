@@ -39,13 +39,16 @@ def groups(rows: list[dict]) -> dict[str, list[dict]]:
             ]
     for stem in sorted({str(row["stem"]) for row in rows}):
         output[f"stem/{stem}"] = [row for row in rows if str(row["stem"]) == stem]
-    for level in sorted({float(row["bleed_level_db"]) for row in rows}):
+    levels = sorted({float(row["bleed_level_db"]) for row in rows})
+    if len(levels) > 12:  # continuous (i.i.d.) edge levels: no per-level groups
+        levels = []
+    for level in levels:
         output[f"level/{level:g}dB"] = [row for row in rows if float(row["bleed_level_db"]) == level]
     if rows and "rt60_seconds" in rows[0]:
         for rt60 in sorted({float(row["rt60_seconds"]) for row in rows}):
             output[f"rt60/{rt60:g}s"] = [row for row in rows if float(row["rt60_seconds"]) == rt60]
         for stem in sorted({str(row["stem"]) for row in rows}):
-            for level in sorted({float(row["bleed_level_db"]) for row in rows}):
+            for level in levels:
                 output[f"stem_level/{stem}/{level:g}dB"] = [
                     row for row in rows
                     if str(row["stem"]) == stem and float(row["bleed_level_db"]) == level

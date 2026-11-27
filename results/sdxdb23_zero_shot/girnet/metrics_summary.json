@@ -1,0 +1,97 @@
+{
+ "counts": {
+  "artists": 33,
+  "excluded_source_estimates": 236,
+  "mixtures": 970,
+  "songs": 194,
+  "valid_source_estimates": 3644
+ },
+ "graph": {
+  "available": true,
+  "burden_vs_effective_residual_to_target_db": {
+   "count": 3644,
+   "pearson_r": 0.507883061839888,
+   "spearman_rho": 0.5036447889819896
+  },
+  "interpretation": "Predicted graph only: SDXDB23 does not provide per-edge filter/gain metadata. Burden association is not edge-level adjacency recovery or physical calibration."
+ },
+ "inference": {
+  "batch_size": 2,
+  "device": "cuda",
+  "milliseconds_per_mixture": 51.213967817962725,
+  "real_time_factor": 0.010242793563592546,
+  "total_seconds": 49.677548783423845
+ },
+ "overall": {
+  "delta_sir": {
+   "bootstrap_std": 0.2128485027657634,
+   "ci95_high": 11.241107905105928,
+   "ci95_low": 10.40882765816917,
+   "independent_clusters": 194,
+   "independent_songs": 194,
+   "mean": 10.820110826352195,
+   "mixtures": 970,
+   "source_estimates": 3644
+  },
+  "delta_sisdr": {
+   "bootstrap_std": 0.11193310609317442,
+   "ci95_high": 5.224131942802435,
+   "ci95_low": 4.785832078236482,
+   "independent_clusters": 194,
+   "independent_songs": 194,
+   "mean": 5.006113813627674,
+   "mixtures": 970,
+   "source_estimates": 3644
+  },
+  "sar_out": {
+   "bootstrap_std": 0.14429775090325753,
+   "ci95_high": 15.513855028658462,
+   "ci95_low": 14.952707447065679,
+   "independent_clusters": 194,
+   "independent_songs": 194,
+   "mean": 15.229563651880763,
+   "mixtures": 970,
+   "source_estimates": 3644
+  },
+  "sir_in": {
+   "bootstrap_std": 0.11967176317734032,
+   "ci95_high": 7.581787232818859,
+   "ci95_low": 7.116704270419222,
+   "independent_clusters": 194,
+   "independent_songs": 194,
+   "mean": 7.345911455781015,
+   "mixtures": 970,
+   "source_estimates": 3644
+  },
+  "sir_out": {
+   "bootstrap_std": 0.21825396789826385,
+   "ci95_high": 18.594842935135702,
+   "ci95_low": 17.74262613240751,
+   "independent_clusters": 194,
+   "independent_songs": 194,
+   "mean": 18.166022282133213,
+   "mixtures": 970,
+   "source_estimates": 3644
+  },
+  "sisdr_in": {
+   "bootstrap_std": 0.12283421435251365,
+   "ci95_high": 7.5477253515691505,
+   "ci95_low": 7.070384002474597,
+   "independent_clusters": 194,
+   "independent_songs": 194,
+   "mean": 7.30652652287896,
+   "mixtures": 970,
+   "source_estimates": 3644
+  },
+  "sisdr_out": {
+   "bootstrap_std": 0.13412930596466877,
+   "ci95_high": 12.576074345094428,
+   "ci95_low": 12.053264036727349,
+   "independent_clusters": 194,
+   "independent_songs": 194,
+   "mean": 12.312640336506636,
+   "mixtures": 970,
+   "source_estimates": 3644
+  }
+ }
+}

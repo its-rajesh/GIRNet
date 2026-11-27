@@ -1,0 +1,4 @@
+{
+ "available": false,
+ "reason": "architecture mode 'attention' does not estimate the GIRNet bleed graph"
+}

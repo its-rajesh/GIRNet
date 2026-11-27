@@ -1,0 +1,9 @@
+{
+ "available": true,
+ "burden_vs_effective_residual_to_target_db": {
+  "count": 3644,
+  "pearson_r": 0.507883061839888,
+  "spearman_rho": 0.5036447889819896
+ },
+ "interpretation": "Predicted graph only: SDXDB23 does not provide per-edge filter/gain metadata. Burden association is not edge-level adjacency recovery or physical calibration."
+}

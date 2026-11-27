@@ -1,0 +1,59 @@
+{
+ "baseline": "cganir",
+ "bootstrap": {
+  "paired_reference": "full/evals/girnet/grid/metrics_per_stem.csv",
+  "replicates": 20000,
+  "seed": 1337,
+  "unit": "complete song"
+ },
+ "checkpoints": [
+  {
+   "path": "full/baselines/cganir/best.pt",
+   "sha256": "62cabd7b4ee905c6f79f8189069dc78f02c932aad632a5f8463abff65793dfd5"
+  }
+ ],
+ "dataset": {
+  "manifest": "paper_spl/convolutive/heterogeneous_v1/test.jsonl",
+  "manifest_sha256": "afd3e920f8ada90c670dbbfd05d2ffc9279964b3535fa8dd863381a9636bf618",
+  "mixtures": 4500,
+  "sample_rate_hz": 44100,
+  "segment_duration_seconds": 5.0,
+  "songs": 50,
+  "source_estimates": 18000,
+  "target": "diagonal RIR-filtered source"
+ },
+ "description": "Published cGANIR magnitude U-Net applied independently to each microphone; nonnegative magnitude with observed-mixture phase (no target-phase leakage).",
+ "evaluation_script_sha256": "d496506c40d4246124a1f11b811df4f362e72b3a515608f32d84c61ad01132cc",
+ "git_commit": null,
+ "metric_definitions": {
+  "adjacency": "Twelve directed off-diagonal amplitudes are floored at -60 dB and compared in dB using Pearson correlation, MAE, and RMSE.",
+  "convolutive_sir_sar": "Ordered projection onto four receiver-specific h_ij*s_j components.",
+  "improvement": "Calculated per source estimate as output metric minus contaminated-input metric before aggregation.",
+  "sar": "Ordered global source-projection SAR. The full four-source projection is compared with residual energy outside the clean-source subspace. This is not museval/BSS Eval v4.",
+  "si_sdr": "Ordered scale-invariant SDR. Target and estimate are independently mean-centered; the estimate is projected onto the fixed corresponding target; no PIT is used.",
+  "sir": "Ordered global source-projection SIR. A full-segment least-squares projection onto all clean ordered sources defines target and interference components. This is not museval/BSS Eval v4.",
+  "uncertainty": "Percentile 95% confidence intervals from complete-song cluster bootstrap resampling; all crops, levels, and source estimates belonging to each sampled song are retained."
+ },
+ "model": {
+  "parameter_count": 7701825,
+  "supported_sources": [
+   "vocals",
+   "drums",
+   "bass",
+   "other"
+  ]
+ },
+ "random_seed": 1337,
+ "schema_version": 1,
+ "software_versions": {
+  "cuda_build": "13.0",
+  "cudnn": 92000,
+  "numpy": "2.3.5",
+  "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.43",
+  "python": "3.12.12 | packaged by conda-forge | (main, Oct 22 2025, 23:25:55) [GCC 14.3.0]",
+  "pyyaml": "6.0.3",
+  "scipy": "1.17.0",
+  "soundfile": "0.13.1",
+  "torch": "2.13.0+cu130"
+ }
+}

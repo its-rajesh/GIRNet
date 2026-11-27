@@ -1,0 +1,86 @@
+{
+ "baseline": "cganir",
+ "bootstrap": {
+  "artist_sensitivity_replicates": 20000,
+  "method": "percentile complete-cluster resampling",
+  "seed": 1337,
+  "track_replicates": 20000
+ },
+ "checkpoints": [
+  {
+   "path": "full/baselines/cganir/best.pt",
+   "sha256": "62cabd7b4ee905c6f79f8189069dc78f02c932aad632a5f8463abff65793dfd5"
+  }
+ ],
+ "configuration_snapshot": {
+  "baseline": "cganir",
+  "batch_size": 8,
+  "bootstrap_replicates": 20000,
+  "bootstrap_seed": 1337,
+  "checkpoint": "paper_spl/random_levels_study/full/baselines/cganir/best.pt",
+  "device": "cuda",
+  "external_code_root": "external_baselines/cGANIR",
+  "kamir_good_init": false,
+  "kamir_initial_leakage": 0.1,
+  "kamir_niter": 0,
+  "limit_songs": null,
+  "manifest": "paper_spl/external_moises_sdxdb23/manifest.jsonl",
+  "minimum_target_rms_db": -50.0,
+  "num_workers": 0,
+  "output_dir": "paper_spl/random_levels_study/full/evals/cganir/sdx",
+  "progress_every": 50,
+  "seed": 1337
+ },
+ "created_utc": "2026-11-26T12:22:31.762062+00:00",
+ "dataset": {
+  "artists": 33,
+  "excluded_source_estimates": 236,
+  "manifest": "paper_spl/external_moises_sdxdb23/manifest.jsonl",
+  "manifest_sha256": "7dc7257cbc0a9c490bc56ddf4a76328f561be955c6f64ee916ceef027489a058",
+  "mixtures": 970,
+  "reference_semantics": "uncorrupted MoisesDB fold; flags retained",
+  "sample_rate_hz": 44100,
+  "segment_duration_seconds": 5.0,
+  "songs": 194,
+  "source_order": [
+   "vocals",
+   "drums",
+   "bass",
+   "other"
+  ],
+  "valid_source_estimates": 3644
+ },
+ "description": "Published cGANIR magnitude U-Net applied independently to each microphone; nonnegative magnitude with observed-mixture phase (no target-phase leakage).",
+ "evaluation": {
+  "metric_definitions": {
+   "effective_bleed_db": "10log10(residual energy / uncorrupted-target energy)",
+   "improvement": "output minus contaminated input per source estimate",
+   "si_sdr": "ordered mean-centered scale-invariant SDR",
+   "sir_sar": "ordered two-component least-squares projection onto target and observed SDX residual"
+  },
+  "minimum_target_rms_db": -50.0,
+  "pit": false,
+  "script_sha256": "c0e3855fb06736921ef8733ace6b522bd6a62a3b336a5646476b1bf7993554cb",
+  "script_version": "1.0.0",
+  "stereo_downmix": "arithmetic mean"
+ },
+ "evaluation_scope": "frozen matched-baseline external SDXDB23_Bleeding evaluation",
+ "git_commit": null,
+ "model": {
+  "architecture_mode": "cganir",
+  "parameter_count": 7701825
+ },
+ "random_seed": 1337,
+ "schema_version": 1,
+ "software_versions": {
+  "cuda_build": "13.0",
+  "cudnn": 92000,
+  "numpy": "2.3.5",
+  "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.43",
+  "python": "3.12.12 | packaged by conda-forge | (main, Oct 22 2025, 23:25:55) [GCC 14.3.0]",
+  "pyyaml": "6.0.3",
+  "scipy": "1.17.0",
+  "soundfile": "0.13.1",
+  "torch": "2.13.0+cu130"
+ }
+}

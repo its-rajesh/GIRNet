@@ -1,0 +1,724 @@
+{
+ "confidence_level": 0.95,
+ "difference_direction": "candidate_minus_reference",
+ "groups": {
+  "overall": {
+   "delta_sir": {
+    "bootstrap_std": 0.1389034301278068,
+    "ci95_high": 1.7333683578288683,
+    "ci95_low": 1.1953553362465597,
+    "independent_songs": 50,
+    "mean": 1.4438036376792294,
+    "mixtures": 4500,
+    "source_estimates": 18000
+   },
+   "delta_sisdr": {
+    "bootstrap_std": 0.06137688236465722,
+    "ci95_high": 0.5526482752403571,
+    "ci95_low": 0.31305479909717454,
+    "independent_songs": 50,
+    "mean": 0.41440639176310906,
+    "mixtures": 4500,
+    "source_estimates": 18000
+   },
+   "sar_out": {
+    "bootstrap_std": 0.11173247419437557,
+    "ci95_high": 0.7111849105540303,
+    "ci95_low": 0.27568329086559523,
+    "independent_songs": 50,
+    "mean": 0.5030259788792656,
+    "mixtures": 4500,
+    "source_estimates": 18000
+   },
+   "sir_in": {
+    "bootstrap_std": 5.8494011293241156e-15,
+    "ci95_high": 1.0508976666550577e-14,
+    "ci95_low": -1.2545228688703192e-14,
+    "independent_songs": 50,
+    "mean": -9.525489362367955e-16,
+    "mixtures": 4500,
+    "source_estimates": 18000
+   },
+   "sir_out": {
+    "bootstrap_std": 0.13890343012780854,
+    "ci95_high": 1.7333683578288768,
+    "ci95_low": 1.1953553362465636,
+    "independent_songs": 50,
+    "mean": 1.443803637679228,
+    "mixtures": 4500,
+    "source_estimates": 18000
+   },
+   "sisdr_in": {
+    "bootstrap_std": 5.075024653327334e-15,
+    "ci95_high": 1.6880645843103417e-15,
+    "ci95_low": -1.800293465713218e-14,
+    "independent_songs": 50,
+    "mean": -8.033382158395282e-15,
+    "mixtures": 4500,
+    "source_estimates": 18000
+   },
+   "sisdr_out": {
+    "bootstrap_std": 0.06137688236465704,
+    "ci95_high": 0.5526482752403403,
+    "ci95_low": 0.31305479909716427,
+    "independent_songs": 50,
+    "mean": 0.414406391763101,
+    "mixtures": 4500,
+    "source_estimates": 18000
+   }
+  },
+  "rt60/0.2s": {
+   "delta_sir": {
+    "bootstrap_std": 0.1606482051864182,
+    "ci95_high": 1.9479455633948604,
+    "ci95_low": 1.3231273591836004,
+    "independent_songs": 50,
+    "mean": 1.613534799974073,
+    "mixtures": 900,
+    "source_estimates": 3600
+   },
+   "delta_sisdr": {
+    "bootstrap_std": 0.07540957240769693,
+    "ci95_high": 0.5970720103039963,
+    "ci95_low": 0.30098099441134796,
+    "independent_songs": 50,
+    "mean": 0.4352650333404545,
+    "mixtures": 900,
+    "source_estimates": 3600
+   },
+   "sar_out": {
+    "bootstrap_std": 0.11246055800089615,
+    "ci95_high": 0.64150904872496,
+    "ci95_low": 0.2021780137146105,
+    "independent_songs": 50,
+    "mean": 0.4296729382329743,
+    "mixtures": 900,
+    "source_estimates": 3600
+   },
+   "sir_in": {
+    "bootstrap_std": 1.0660579028213314e-14,
+    "ci95_high": 7.362463202273553e-15,
+    "ci95_low": -3.3530497105953217e-14,
+    "independent_songs": 50,
+    "mean": -9.805292790094714e-15,
+    "mixtures": 900,
+    "source_estimates": 3600
+   },
+   "sir_out": {
+    "bootstrap_std": 0.16064820518641862,
+    "ci95_high": 1.9479455633948632,
+    "ci95_low": 1.3231273591835868,
+    "independent_songs": 50,
+    "mean": 1.6135347999740635,
+    "mixtures": 900,
+    "source_estimates": 3600
+   },
+   "sisdr_in": {
+    "bootstrap_std": 1.1448387659040315e-14,
+    "ci95_high": 1.334646658237199e-15,
+    "ci95_low": -4.2507800267268617e-14,
+    "independent_songs": 50,
+    "mean": -1.7573979983445367e-14,
+    "mixtures": 900,
+    "source_estimates": 3600
+   },
+   "sisdr_out": {
+    "bootstrap_std": 0.07540957240769665,
+    "ci95_high": 0.5970720103039856,
+    "ci95_low": 0.30098099441132614,
+    "independent_songs": 50,
+    "mean": 0.435265033340437,
+    "mixtures": 900,
+    "source_estimates": 3600
+   }
+  },
+  "rt60/0.4s": {
+   "delta_sir": {
+    "bootstrap_std": 0.1514435226019415,
+    "ci95_high": 1.8548644488240518,
+    "ci95_low": 1.26920945054793,
+    "independent_songs": 50,
+    "mean": 1.5400860112428088,
+    "mixtures": 900,
+    "source_estimates": 3600
+   },
+   "delta_sisdr": {
+    "bootstrap_std": 0.07520953584300154,
+    "ci95_high": 0.6763242314349927,
+    "ci95_low": 0.3815450961237367,
+    "independent_songs": 50,
+    "mean": 0.5128361614426612,
+    "mixtures": 900,
+    "source_estimates": 3600
+   },
+   "sar_out": {
+    "bootstrap_std": 0.10070277930817885,
+    "ci95_high": 0.6366098618737858,
+    "ci95_low": 0.24256747320300057,
+    "independent_songs": 50,
+    "mean": 0.44570768841573044,
+    "mixtures": 900,
+    "source_estimates": 3600
+   },
+   "sir_in": {
+    "bootstrap_std": 1.8117796647595205e-14,
+    "ci95_high": 5.261283284884786e-14,
+    "ci95_low": -1.9134347222026722e-14,
+    "independent_songs": 50,
+    "mean": 1.3366455174557762e-14,
+    "mixtures": 900,
+    "source_estimates": 3600
+   },
+   "sir_out": {
+    "bootstrap_std": 0.15144352260194746,
+    "ci95_high": 1.854864448824062,
+    "ci95_low": 1.2692094505479274,
+    "independent_songs": 50,
+    "mean": 1.5400860112428225,
+    "mixtures": 900,
+    "source_estimates": 3600
+   },
+   "sisdr_in": {
+    "bootstrap_std": 9.783873060216669e-15,
+    "ci95_high": -6.496410156540832e-16,
+    "ci95_low": -3.79721200229749e-14,
+    "independent_songs": 50,
+    "mean": -1.5604216896237934e-14,
+    "mixtures": 900,
+    "source_estimates": 3600
+   },
+   "sisdr_out": {
+    "bootstrap_std": 0.07520953584300258,
+    "ci95_high": 0.6763242314349844,
+    "ci95_low": 0.3815450961237224,
+    "independent_songs": 50,
+    "mean": 0.5128361614426457,
+    "mixtures": 900,
+    "source_estimates": 3600
+   }
+  },
+  "rt60/0.6s": {
+   "delta_sir": {
+    "bootstrap_std": 0.13323207532841028,
+    "ci95_high": 1.52093709944751,
+    "ci95_low": 1.003217393037806,
+    "independent_songs": 50,
+    "mean": 1.234133292715224,
+    "mixtures": 900,
+    "source_estimates": 3600
+   },
+   "delta_sisdr": {
+    "bootstrap_std": 0.06915258822933959,
+    "ci95_high": 0.5394033555475369,
+    "ci95_low": 0.2719916777275705,
+    "independent_songs": 50,
+    "mean": 0.3839729432990105,
+    "mixtures": 900,
+    "source_estimates": 3600
+   },
+   "sar_out": {
+    "bootstrap_std": 0.13629597993275436,
+    "ci95_high": 0.9325195621930239,
+    "ci95_low": 0.3996859004304908,
+    "independent_songs": 50,
+    "mean": 0.6792514415686911,
+    "mixtures": 900,
+    "source_estimates": 3600
+   },
+   "sir_in": {
+    "bootstrap_std": 5.692646504806898e-15,
+    "ci95_high": 3.46167672495223e-15,
+    "ci95_low": -1.8727948946956238e-14,
+    "independent_songs": 50,
+    "mean": -7.243265413095963e-15,
+    "mixtures": 900,
+    "source_estimates": 3600
+   },
+   "sir_out": {
+    "bootstrap_std": 0.13323207532841005,
+    "ci95_high": 1.520937099447507,
+    "ci95_low": 1.0032173930377957,
+    "independent_songs": 50,
+    "mean": 1.2341332927152167,
+    "mixtures": 900,
+    "source_estimates": 3600
+   },
+   "sisdr_in": {
+    "bootstrap_std": 5.768521097383297e-15,
+    "ci95_high": 1.9241715546327446e-15,
+    "ci95_low": -2.0631065793831152e-14,
+    "independent_songs": 50,
+    "mean": -8.567136197987521e-15,
+    "mixtures": 900,
+    "source_estimates": 3600
+   },
+   "sisdr_out": {
+    "bootstrap_std": 0.06915258822933931,
+    "ci95_high": 0.5394033555475344,
+    "ci95_low": 0.271991677727555,
+    "independent_songs": 50,
+    "mean": 0.38397294329900195,
+    "mixtures": 900,
+    "source_estimates": 3600
+   }
+  },
+  "rt60/0.8s": {
+   "delta_sir": {
+    "bootstrap_std": 0.13635503776733052,
+    "ci95_high": 1.4484982875981012,
+    "ci95_low": 0.9169427812248372,
+    "independent_songs": 50,
+    "mean": 1.1600525804649549,
+    "mixtures": 900,
+    "source_estimates": 3600
+   },
+   "delta_sisdr": {
+    "bootstrap_std": 0.07176965828493052,
+    "ci95_high": 0.5620101302721114,
+    "ci95_low": 0.2795351143902858,
+    "independent_songs": 50,
+    "mean": 0.4033228750471219,
+    "mixtures": 900,
+    "source_estimates": 3600
+   },
+   "sar_out": {
+    "bootstrap_std": 0.15250235965668216,
+    "ci95_high": 0.9689510408215809,
+    "ci95_low": 0.3766054755653142,
+    "independent_songs": 50,
+    "mean": 0.6891657755966021,
+    "mixtures": 900,
+    "source_estimates": 3600
+   },
+   "sir_in": {
+    "bootstrap_std": 1.0684529329125161e-14,
+    "ci95_high": 1.8589937339304346e-14,
+    "ci95_low": -2.2928037386313945e-14,
+    "independent_songs": 50,
+    "mean": -8.762117189216786e-16,
+    "mixtures": 900,
+    "source_estimates": 3600
+   },
+   "sir_out": {
+    "bootstrap_std": 0.136355037767332,
+    "ci95_high": 1.448498287598109,
+    "ci95_low": 0.9169427812248323,
+    "independent_songs": 50,
+    "mean": 1.160052580464954,
+    "mixtures": 900,
+    "source_estimates": 3600
+   },
+   "sisdr_in": {
+    "bootstrap_std": 7.48514530669458e-15,
+    "ci95_high": 1.973787193920498e-16,
+    "ci95_low": -2.8987330091034024e-14,
+    "independent_songs": 50,
+    "mean": -1.3020281904266489e-14,
+    "mixtures": 900,
+    "source_estimates": 3600
+   },
+   "sisdr_out": {
+    "bootstrap_std": 0.07176965828493109,
+    "ci95_high": 0.5620101302720948,
+    "ci95_low": 0.2795351143902706,
+    "independent_songs": 50,
+    "mean": 0.40332287504710884,
+    "mixtures": 900,
+    "source_estimates": 3600
+   }
+  },
+  "rt60/0s": {
+   "delta_sir": {
+    "bootstrap_std": 0.1574196763444677,
+    "ci95_high": 1.997644636450281,
+    "ci95_low": 1.3829285865648286,
+    "independent_songs": 50,
+    "mean": 1.6712115039990845,
+    "mixtures": 900,
+    "source_estimates": 3600
+   },
+   "delta_sisdr": {
+    "bootstrap_std": 0.05272320650028459,
+    "ci95_high": 0.4426680132054955,
+    "ci95_low": 0.23748979888326222,
+    "independent_songs": 50,
+    "mean": 0.3366349456862972,
+    "mixtures": 900,
+    "source_estimates": 3600
+   },
+   "sar_out": {
+    "bootstrap_std": 0.09766714655989908,
+    "ci95_high": 0.4632952688080676,
+    "ci95_low": 0.07993011700056142,
+    "independent_songs": 50,
+    "mean": 0.27133205058232973,
+    "mixtures": 900,
+    "source_estimates": 3600
+   },
+   "sir_in": {
+    "bootstrap_std": 4.0917825787156894e-15,
+    "ci95_high": 8.015978397550576e-15,
+    "ci95_low": -8.003478618657307e-15,
+    "independent_songs": 50,
+    "mean": -2.0442993362938348e-16,
+    "mixtures": 900,
+    "source_estimates": 3600
+   },
+   "sir_out": {
+    "bootstrap_std": 0.15741967634446805,
+    "ci95_high": 1.9976446364502727,
+    "ci95_low": 1.3829285865648298,
+    "independent_songs": 50,
+    "mean": 1.671211503999084,
+    "mixtures": 900,
+    "source_estimates": 3600
+   },
+   "sisdr_in": {
+    "bootstrap_std": 1.1791365917391222e-14,
+    "ci95_high": 3.901569024935019e-14,
+    "ci95_low": -7.136166705782074e-15,
+    "independent_songs": 50,
+    "mean": 1.4598704189960898e-14,
+    "mixtures": 900,
+    "source_estimates": 3600
+   },
+   "sisdr_out": {
+    "bootstrap_std": 0.05272320650028315,
+    "ci95_high": 0.4426680132055074,
+    "ci95_low": 0.23748979888329688,
+    "independent_songs": 50,
+    "mean": 0.3366349456863117,
+    "mixtures": 900,
+    "source_estimates": 3600
+   }
+  },
+  "stem/bass": {
+   "delta_sir": {
+    "bootstrap_std": 0.21856837628851059,
+    "ci95_high": 1.9543719890384448,
+    "ci95_low": 1.105079189395683,
+    "independent_songs": 50,
+    "mean": 1.4949239288272909,
+    "mixtures": 4500,
+    "source_estimates": 4500
+   },
+   "delta_sisdr": {
+    "bootstrap_std": 0.12041145898869954,
+    "ci95_high": 0.9203963894426296,
+    "ci95_low": 0.4513324647884496,
+    "independent_songs": 50,
+    "mean": 0.6594327868224152,
+    "mixtures": 4500,
+    "source_estimates": 4500
+   },
+   "sar_out": {
+    "bootstrap_std": 0.18097393850238006,
+    "ci95_high": 1.0767754437444892,
+    "ci95_low": 0.3717910553155067,
+    "independent_songs": 50,
+    "mean": 0.734557901077099,
+    "mixtures": 4500,
+    "source_estimates": 4500
+   },
+   "sir_in": {
+    "bootstrap_std": 1.3546449735539791e-14,
+    "ci95_high": 1.3229023551762786e-13,
+    "ci95_low": 8.005199595413471e-14,
+    "independent_songs": 50,
+    "mean": 1.0264534052975251e-13,
+    "mixtures": 4500,
+    "source_estimates": 4500
+   },
+   "sir_out": {
+    "bootstrap_std": 0.21856837628851328,
+    "ci95_high": 1.9543719890385436,
+    "ci95_low": 1.1050791893957879,
+    "independent_songs": 50,
+    "mean": 1.4949239288273937,
+    "mixtures": 4500,
+    "source_estimates": 4500
+   },
+   "sisdr_in": {
+    "bootstrap_std": 7.954044884564549e-15,
+    "ci95_high": 1.4983286062481616e-14,
+    "ci95_low": -1.653852911102464e-14,
+    "independent_songs": 50,
+    "mean": -7.305151853801798e-16,
+    "mixtures": 4500,
+    "source_estimates": 4500
+   },
+   "sisdr_out": {
+    "bootstrap_std": 0.12041145898869851,
+    "ci95_high": 0.9203963894426227,
+    "ci95_low": 0.451332464788443,
+    "independent_songs": 50,
+    "mean": 0.6594327868224145,
+    "mixtures": 4500,
+    "source_estimates": 4500
+   }
+  },
+  "stem/drums": {
+   "delta_sir": {
+    "bootstrap_std": 0.21493985516332365,
+    "ci95_high": 1.6587413793394234,
+    "ci95_low": 0.8353781576573349,
+    "independent_songs": 50,
+    "mean": 1.1744726641857333,
+    "mixtures": 4500,
+    "source_estimates": 4500
+   },
+   "delta_sisdr": {
+    "bootstrap_std": 0.11531634485916248,
+    "ci95_high": 0.5233328630471342,
+    "ci95_low": 0.07862257200705884,
+    "independent_songs": 50,
+    "mean": 0.2636998525706286,
+    "mixtures": 4500,
+    "source_estimates": 4500
+   },
+   "sar_out": {
+    "bootstrap_std": 0.1711816005443389,
+    "ci95_high": 0.3942270752456968,
+    "ci95_low": -0.27469987697744735,
+    "independent_songs": 50,
+    "mean": 0.0705253699209913,
+    "mixtures": 4500,
+    "source_estimates": 4500
+   },
+   "sir_in": {
+    "bootstrap_std": 9.29856525704641e-15,
+    "ci95_high": 8.516698557691517e-14,
+    "ci95_low": 4.8721897783626787e-14,
+    "independent_songs": 50,
+    "mean": 6.684643805887317e-14,
+    "mixtures": 4500,
+    "source_estimates": 4500
+   },
+   "sir_out": {
+    "bootstrap_std": 0.2149398551633214,
+    "ci95_high": 1.658741379339497,
+    "ci95_low": 0.8353781576574026,
+    "independent_songs": 50,
+    "mean": 1.1744726641858,
+    "mixtures": 4500,
+    "source_estimates": 4500
+   },
+   "sisdr_in": {
+    "bootstrap_std": 3.8233615810511205e-15,
+    "ci95_high": -5.84491464680142e-15,
+    "ci95_low": -2.0775256727137118e-14,
+    "independent_songs": 50,
+    "mean": -1.273773563477872e-14,
+    "mixtures": 4500,
+    "source_estimates": 4500
+   },
+   "sisdr_out": {
+    "bootstrap_std": 0.11531634485916184,
+    "ci95_high": 0.5233328630471245,
+    "ci95_low": 0.07862257200704273,
+    "independent_songs": 50,
+    "mean": 0.26369985257061584,
+    "mixtures": 4500,
+    "source_estimates": 4500
+   }
+  },
+  "stem/other": {
+   "delta_sir": {
+    "bootstrap_std": 0.15892262404038524,
+    "ci95_high": 1.424622026965441,
+    "ci95_low": 0.8046116051739753,
+    "independent_songs": 50,
+    "mean": 1.0968350013270072,
+    "mixtures": 4500,
+    "source_estimates": 4500
+   },
+   "delta_sisdr": {
+    "bootstrap_std": 0.06551019765364623,
+    "ci95_high": 0.33983723042902303,
+    "ci95_low": 0.08086727252159785,
+    "independent_songs": 50,
+    "mean": 0.2094024355996945,
+    "mixtures": 4500,
+    "source_estimates": 4500
+   },
+   "sar_out": {
+    "bootstrap_std": 0.1898446628745694,
+    "ci95_high": 0.9675497858527683,
+    "ci95_low": 0.2261628232270215,
+    "independent_songs": 50,
+    "mean": 0.5923330873468972,
+    "mixtures": 4500,
+    "source_estimates": 4500
+   },
+   "sir_in": {
+    "bootstrap_std": 1.1057402070939402e-14,
+    "ci95_high": 9.868455860306747e-14,
+    "ci95_low": 5.5485320610822025e-14,
+    "independent_songs": 50,
+    "mean": 7.898831309320773e-14,
+    "mixtures": 4500,
+    "source_estimates": 4500
+   },
+   "sir_out": {
+    "bootstrap_std": 0.15892262404038268,
+    "ci95_high": 1.4246220269654997,
+    "ci95_low": 0.8046116051740653,
+    "independent_songs": 50,
+    "mean": 1.096835001327086,
+    "mixtures": 4500,
+    "source_estimates": 4500
+   },
+   "sisdr_in": {
+    "bootstrap_std": 1.472128796890929e-14,
+    "ci95_high": 1.814315570851531e-14,
+    "ci95_low": -4.0109073874694533e-14,
+    "independent_songs": 50,
+    "mean": -1.1221173296105391e-14,
+    "mixtures": 4500,
+    "source_estimates": 4500
+   },
+   "sisdr_out": {
+    "bootstrap_std": 0.0655101976536438,
+    "ci95_high": 0.33983723042902075,
+    "ci95_low": 0.08086727252157584,
+    "independent_songs": 50,
+    "mean": 0.20940243559968327,
+    "mixtures": 4500,
+    "source_estimates": 4500
+   }
+  },
+  "stem/vocals": {
+   "delta_sir": {
+    "bootstrap_std": 0.17632295890489727,
+    "ci95_high": 2.3618631106768313,
+    "ci95_low": 1.6682457410802154,
+    "independent_songs": 50,
+    "mean": 2.0089829563768857,
+    "mixtures": 4500,
+    "source_estimates": 4500
+   },
+   "delta_sisdr": {
+    "bootstrap_std": 0.07439942007534656,
+    "ci95_high": 0.6717523660058607,
+    "ci95_low": 0.38173067708908726,
+    "independent_songs": 50,
+    "mean": 0.5250904920596979,
+    "mixtures": 4500,
+    "source_estimates": 4500
+   },
+   "sar_out": {
+    "bootstrap_std": 0.11118267947024517,
+    "ci95_high": 0.8246537585447052,
+    "ci95_low": 0.38514265378235646,
+    "independent_songs": 50,
+    "mean": 0.6146875571720748,
+    "mixtures": 4500,
+    "source_estimates": 4500
+   },
+   "sir_in": {
+    "bootstrap_std": 1.5675326837447604e-14,
+    "ci95_high": -2.2248002589996293e-13,
+    "ci95_low": -2.8403687939468653e-13,
+    "independent_songs": 50,
+    "mean": -2.522902874267806e-13,
+    "mixtures": 4500,
+    "source_estimates": 4500
+   },
+   "sir_out": {
+    "bootstrap_std": 0.17632295890490293,
+    "ci95_high": 2.3618631106765755,
+    "ci95_low": 1.6682457410799456,
+    "independent_songs": 50,
+    "mean": 2.008982956376633,
+    "mixtures": 4500,
+    "source_estimates": 4500
+   },
+   "sisdr_in": {
+    "bootstrap_std": 8.469557213171008e-15,
+    "ci95_high": 6.296189063520074e-15,
+    "ci95_low": -2.6432568826629933e-14,
+    "independent_songs": 50,
+    "mean": -7.444104517316838e-15,
+    "mixtures": 4500,
+    "source_estimates": 4500
+   },
+   "sisdr_out": {
+    "bootstrap_std": 0.07439942007534725,
+    "ci95_high": 0.6717523660058591,
+    "ci95_low": 0.3817306770890799,
+    "independent_songs": 50,
+    "mean": 0.5250904920596905,
+    "mixtures": 4500,
+    "source_estimates": 4500
+   }
+  },
+  "subset/vocals+drums+bass+other": {
+   "delta_sir": {
+    "bootstrap_std": 0.1389034301278068,
+    "ci95_high": 1.7333683578288683,
+    "ci95_low": 1.1953553362465597,
+    "independent_songs": 50,
+    "mean": 1.4438036376792294,
+    "mixtures": 4500,
+    "source_estimates": 18000
+   },
+   "delta_sisdr": {
+    "bootstrap_std": 0.06137688236465722,
+    "ci95_high": 0.5526482752403571,
+    "ci95_low": 0.31305479909717454,
+    "independent_songs": 50,
+    "mean": 0.41440639176310906,
+    "mixtures": 4500,
+    "source_estimates": 18000
+   },
+   "sar_out": {
+    "bootstrap_std": 0.11173247419437557,
+    "ci95_high": 0.7111849105540303,
+    "ci95_low": 0.27568329086559523,
+    "independent_songs": 50,
+    "mean": 0.5030259788792656,
+    "mixtures": 4500,
+    "source_estimates": 18000
+   },
+   "sir_in": {
+    "bootstrap_std": 5.8494011293241156e-15,
+    "ci95_high": 1.0508976666550577e-14,
+    "ci95_low": -1.2545228688703192e-14,
+    "independent_songs": 50,
+    "mean": -9.525489362367955e-16,
+    "mixtures": 4500,
+    "source_estimates": 18000
+   },
+   "sir_out": {
+    "bootstrap_std": 0.13890343012780854,
+    "ci95_high": 1.7333683578288768,
+    "ci95_low": 1.1953553362465636,
+    "independent_songs": 50,
+    "mean": 1.443803637679228,
+    "mixtures": 4500,
+    "source_estimates": 18000
+   },
+   "sisdr_in": {
+    "bootstrap_std": 5.075024653327334e-15,
+    "ci95_high": 1.6880645843103417e-15,
+    "ci95_low": -1.800293465713218e-14,
+    "independent_songs": 50,
+    "mean": -8.033382158395282e-15,
+    "mixtures": 4500,
+    "source_estimates": 18000
+   },
+   "sisdr_out": {
+    "bootstrap_std": 0.06137688236465704,
+    "ci95_high": 0.5526482752403403,
+    "ci95_low": 0.31305479909716427,
+    "independent_songs": 50,
+    "mean": 0.414406391763101,
+    "mixtures": 4500,
+    "source_estimates": 18000
+   }
+  }
+ },
+ "method": "paired complete-song percentile cluster bootstrap",
+ "replicates": 20000,
+ "seed": 1337
+}

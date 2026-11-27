@@ -28,6 +28,7 @@ def make_dataset(data_config: dict, split: str):
             segment_samples=data_config["segment_samples"],
             peak=data_config.get("peak", 0.98),
             include_contributions=False,
+            dynamic_random_levels=bool(data_config.get("dynamic_random_levels_train", False)) and split == "train",
         )
     return MUSDBBleedDataset(
         manifest=data_config[f"{split}_manifest"],
@@ -140,6 +141,10 @@ def main() -> None:
         num_workers=int(train_config.get("num_workers", 0)),
         pin_memory=device.type == "cuda",
     )
+    if loader_options["num_workers"] > 0:
+        # Forked workers deadlocked in this environment (Nov 2026); spawn is safe.
+        # A timeout turns any future loader hang into a crash instead of a silent stall.
+        loader_options.update(multiprocessing_context="spawn", timeout=600)
     generator = torch.Generator().manual_seed(int(config["seed"]))
     train_loader = DataLoader(train_dataset, shuffle=True, generator=generator, drop_last=True, **loader_options)
     val_loader = DataLoader(val_dataset, shuffle=False, drop_last=False, **loader_options)
@@ -198,7 +203,7 @@ def main() -> None:
             for row in history:
                 scheduler.step(float(row["val_total"]))
         if "loader_generator_state" in checkpoint:
-            generator.set_state(checkpoint["loader_generator_state"])
+            generator.set_state(checkpoint["loader_generator_state"].cpu())
         if "bad_epochs" in checkpoint:
             bad_epochs = int(checkpoint["bad_epochs"])
         elif history:

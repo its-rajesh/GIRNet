@@ -1,0 +1,86 @@
+{
+ "baseline": "htdemucs",
+ "bootstrap": {
+  "artist_sensitivity_replicates": 20000,
+  "method": "percentile complete-cluster resampling",
+  "seed": 1337,
+  "track_replicates": 20000
+ },
+ "checkpoints": [
+  {
+   "path": "full/baselines/htdemucs/best.pt",
+   "sha256": "957c6235e897b13d0b24d4f904ad42c11ec564bd7b13790433f157b8048bc18e"
+  }
+ ],
+ "configuration_snapshot": {
+  "baseline": "htdemucs",
+  "batch_size": 2,
+  "bootstrap_replicates": 20000,
+  "bootstrap_seed": 1337,
+  "checkpoint": "paper_spl/random_levels_study/full/baselines/htdemucs/best.pt",
+  "device": "cuda",
+  "external_code_root": null,
+  "kamir_good_init": false,
+  "kamir_initial_leakage": 0.1,
+  "kamir_niter": 0,
+  "limit_songs": null,
+  "manifest": "paper_spl/external_moises_sdxdb23/manifest.jsonl",
+  "minimum_target_rms_db": -50.0,
+  "num_workers": 0,
+  "output_dir": "paper_spl/random_levels_study/full/evals/htdemucs/sdx",
+  "progress_every": 50,
+  "seed": 1337
+ },
+ "created_utc": "2026-11-25T06:41:13.626703+00:00",
+ "dataset": {
+  "artists": 33,
+  "excluded_source_estimates": 236,
+  "manifest": "paper_spl/external_moises_sdxdb23/manifest.jsonl",
+  "manifest_sha256": "7dc7257cbc0a9c490bc56ddf4a76328f561be955c6f64ee916ceef027489a058",
+  "mixtures": 970,
+  "reference_semantics": "uncorrupted MoisesDB fold; flags retained",
+  "sample_rate_hz": 44100,
+  "segment_duration_seconds": 5.0,
+  "songs": 194,
+  "source_order": [
+   "vocals",
+   "drums",
+   "bass",
+   "other"
+  ],
+  "valid_source_estimates": 3644
+ },
+ "description": "matched heterogeneous fine-tuned htdemucs; each bleed microphone is processed independently as a mono-to-stereo mixture and its designated source is retained; shifts=0 and standard split/overlap inference.",
+ "evaluation": {
+  "metric_definitions": {
+   "effective_bleed_db": "10log10(residual energy / uncorrupted-target energy)",
+   "improvement": "output minus contaminated input per source estimate",
+   "si_sdr": "ordered mean-centered scale-invariant SDR",
+   "sir_sar": "ordered two-component least-squares projection onto target and observed SDX residual"
+  },
+  "minimum_target_rms_db": -50.0,
+  "pit": false,
+  "script_sha256": "c0e3855fb06736921ef8733ace6b522bd6a62a3b336a5646476b1bf7993554cb",
+  "script_version": "1.0.0",
+  "stereo_downmix": "arithmetic mean"
+ },
+ "evaluation_scope": "frozen matched-baseline external SDXDB23_Bleeding evaluation",
+ "git_commit": null,
+ "model": {
+  "architecture_mode": "htdemucs",
+  "parameter_count": 41984456
+ },
+ "random_seed": 1337,
+ "schema_version": 1,
+ "software_versions": {
+  "cuda_build": "12.8",
+  "cudnn": 91002,
+  "numpy": "2.2.6",
+  "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.43",
+  "python": "3.10.19 (main, Oct 21 2025, 16:43:05) [GCC 11.2.0]",
+  "pyyaml": "6.0.3",
+  "scipy": "1.15.3",
+  "soundfile": "0.13.1",
+  "torch": "2.10.0+cu128"
+ }
+}

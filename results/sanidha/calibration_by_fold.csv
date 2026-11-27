@@ -1,0 +1,7 @@
+fold,validation_performance,test_performance,alpha,beta_db,positive_slope,validation_edges,test_edges
+0,02-Sharanam-Bhavan,01-Vanajakshi-Varnam,1.0245185284979283,0.4682738636922044,True,1080,1080
+1,03-Shambo-Sathatham,02-Sharanam-Bhavan,0.9789521933280695,-1.1083919611701474,True,1080,1080
+2,04-Baaraiya-Ranga,03-Shambo-Sathatham,1.1106406989839832,1.0590531816599607,True,1080,1080
+3,05-Ramanatham-Bhajeham,04-Baaraiya-Ranga,0.8938788374541475,-3.1143354013304116,True,1080,1080
+4,06-Venkatachala-Nilayam,05-Ramanatham-Bhajeham,1.0297770455335882,-0.3597656430312547,True,1080,1080
+5,01-Vanajakshi-Varnam,06-Venkatachala-Nilayam,1.0815013514515681,0.7370983777252115,True,1080,1080

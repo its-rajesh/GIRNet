@@ -1,0 +1,66 @@
+{
+ "protocol": "heterogeneous directed-edge bleed; all nine levels occur within every mixture",
+ "independent_songs": 50,
+ "mixtures": 4500,
+ "directed_edge_estimates": 54000,
+ "bootstrap": {
+  "method": "complete-song percentile cluster bootstrap",
+  "replicates": 20000,
+  "seed": 1337
+ },
+ "metrics": {
+  "within_mixture_pearson": {
+   "mean": 0.8008956725911119,
+   "ci95_low": 0.7846146918910761,
+   "ci95_high": 0.815812422365384
+  },
+  "within_mixture_spearman": {
+   "mean": 0.7893528968091666,
+   "ci95_low": 0.7719569901101175,
+   "ci95_high": 0.8051063085053829
+  },
+  "pairwise_edge_order_accuracy": {
+   "mean": 0.8337777777777777,
+   "ci95_low": 0.8244442680776014,
+   "ci95_high": 0.8424198412698413
+  },
+  "strongest_edge_accuracy": {
+   "mean": 0.478,
+   "ci95_low": 0.456,
+   "ci95_high": 0.5
+  },
+  "nearest_level_exact_accuracy": {
+   "mean": 0.27418518518518514,
+   "ci95_low": 0.26361111111111113,
+   "ci95_high": 0.2844263888888888
+  },
+  "nearest_level_within_5db_accuracy": {
+   "mean": 0.7048333333333333,
+   "ci95_low": 0.687574074074074,
+   "ci95_high": 0.720962962962963
+  },
+  "per_mixture_edge_mae_db": {
+   "mean": 6.098972177165474,
+   "ci95_low": 5.895889967972683,
+   "ci95_high": 6.316191577101697
+  },
+  "per_mixture_edge_rmse_db": {
+   "mean": 7.796834465965587,
+   "ci95_low": 7.543070697650134,
+   "ci95_high": 8.063022140319825
+  },
+  "global_pearson": {
+   "mean": 0.7824308890318382
+  },
+  "global_mae_db": {
+   "mean": 6.098972177165474
+  },
+  "global_rmse_db": {
+   "mean": 8.047615124190044
+  },
+  "global_bias_db": {
+   "mean": 0.3441293187034454
+  }
+ },
+ "random_strongest_edge_chance": 0.08333333333333333
+}

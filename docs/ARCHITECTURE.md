@@ -19,10 +19,19 @@ a waveform correction that is added to the microphone input.
 ## Graph bottleneck
 
 For bottleneck tensor `H` with shape `(B, C, D, L)`, mean and standard deviation
-over `L` form each node descriptor. A shared pair network predicts each directed
-off-diagonal edge independently:
+over `L` form each node descriptor `z_i`. Pooled statistics describe each channel
+separately, so the paper model (`edge_features: xcov`) adds cross-channel
+statistics `c_ij`: a shared 1x1 convolution projects `H` to 64 dimensions, which
+are smoothed with 32-frame windows (hop 16) and centered; per dimension, over the
+segment, `c_ij` holds the correlation of channels `i` and `j`, the
+asinh-compressed regression coefficient `cov_ij / var_j`, and the log variance
+ratio `log var_i - log var_j`. The last two are asymmetric in `i` and `j`, so the
+edge network can distinguish the two directions. A shared pair network predicts
+each directed off-diagonal edge independently:
 
-`A_ij = sigmoid(edge([z_i, z_j, |z_i-z_j|, z_i*z_j, cos(z_i,z_j)]))`.
+`A_ij = sigmoid(edge([z_i, z_j, |z_i-z_j|, z_i*z_j, cos(z_i,z_j), c_ij]))`.
+
+`edge_features: pooled` reproduces the original pooled-statistics estimator.
 
 The convention is fixed: `A_ij` means source `j` bleeding into microphone `i`.
 The diagonal is zero. There is no fixed row-sum constraint. The raw `A` is both

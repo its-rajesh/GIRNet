@@ -16,29 +16,44 @@ Rajan.
 
 ![GIRNet architecture](docs/figures/architecture.png)
 
-## Main verified results
+## Main results
 
 The principal test set contains 4,500 five-second convolutive mixtures from 50
-held-out MUSDB18HQ songs. Each mixture contains all nine directed path levels
-from -40 to 0 dB across its 12 off-diagonal edges.
+held-out MUSDB18HQ songs. The level of each of the 12 directed paths of every
+mixture is drawn independently from -40 to 0 dB (training levels are redrawn
+every epoch), so the graph cannot be matched by one global contamination level
+or by recognizing a fixed level pattern.
 
-| Result | Value |
+| System | SI-SDRi | SIRi | SAR | SDXDB23 SI-SDRi (zero-shot) |
+|---|---:|---:|---:|---:|
+| GIRNet | 6.32 | 12.35 | 17.24 | 5.01 |
+| Attention (equal size) | 6.38 | 12.65 | 17.00 | 4.84 |
+| HTDemucs (matched) | 7.13 | 15.03 | 17.94 | 7.95 |
+| KAMIR | -1.23 | 4.04 | 13.57 | 0.15* |
+| cGANIR (matched) | -2.43 | 2.68 | 12.14 | -5.67 |
+| CAE (matched) | -2.50 | 6.94 | 8.85 | -2.29 |
+
+*KAMIR has no training; its SDXDB23 result is unchanged from the first release.
+Attention minus GIRNet on MUSDB: +0.06 dB [-0.02, 0.14] (not statistically resolved).
+
+| Graph recovery (GIRNet, random-level test) | Value [95% song CI] |
 |---|---:|
-| SI-SDR improvement | 5.447 dB |
-| SIR improvement | 12.152 dB |
-| Graph correlation | 0.810 |
-| Pair-order accuracy | 85.75% |
-| Strongest-edge accuracy | 44.51% (8.33% chance) |
-| Edge MAE | 5.29 dB |
+| Within-mixture correlation | 0.784 [0.766, 0.801] |
+| Pair-order accuracy | 80.0% |
+| Strongest-edge accuracy | 50.8% (8.3% chance) |
+| Edge MAE | 5.45 dB |
+| Within-mixture correlation on the nine-level grid stress test | 0.800 |
 
-With separator weights fixed, replacing the predicted graph by the oracle
-improves SI-SDRi by 0.484 dB. Transposing the oracle graph lowers SI-SDRi by
-7.437 dB, while shuffling its directed edge values lowers it by 6.366 dB. These
-interventions show that the separator uses source-to-microphone edge identity
-and direction, not only the multiset of edge magnitudes.
+With separator weights fixed, replacing the predicted graph changes SI-SDRi by
++0.11 dB [0.04, 0.17] (oracle), -1.23 dB [-1.36, -1.11] (all edges equalized),
+-2.89 dB [-3.08, -2.72] (oracle values on permuted edges), -3.63 dB [-3.89, -3.39]
+(transposed oracle) and -5.71 dB [-6.09, -5.34] (no messages). The separator depends on
+which path carries which level and in which direction, not only on how much is
+exchanged.
 
-See [`results/transpose_intervention`](results/transpose_intervention) for the
-20,000-replicate complete-song bootstrap results and provenance.
+All numbers, with confidence intervals and the first-release values side by
+side, are in [`results/RESULTS_ALL.md`](results/RESULTS_ALL.md); per-experiment
+summaries and provenance are under [`results/`](results).
 
 ## Repository layout
 
@@ -88,17 +103,21 @@ python scripts/build_convolutive_manifests.py \
   --output-dir paper_spl/convolutive/full_v2
 ```
 
-Then construct the balanced heterogeneous directed-edge manifests:
+Then construct the heterogeneous manifests (songs, segments, rooms) and the
+random per-edge level manifests used in the paper:
 
 ```bash
 python scripts/build_heterogeneous_manifests.py \
   --source-dir paper_spl/convolutive/full_v2 \
   --output-dir paper_spl/convolutive/heterogeneous_v1
+
+python scripts/build_random_level_manifests.py \
+  --source-dir paper_spl/convolutive/heterogeneous_v1 \
+  --output-dir paper_spl/convolutive/random_levels
 ```
 
-Every directed edge assumes every level across each split, while every mixture
-contains all nine levels. Train, validation, and test songs and room banks are
-disjoint.
+Train, validation, and test songs and room banks are disjoint. See
+[`docs/HETEROGENEOUS_PROTOCOL.md`](docs/HETEROGENEOUS_PROTOCOL.md).
 
 ## Training
 
@@ -106,9 +125,13 @@ disjoint.
 python scripts/train.py --config configs/girnet_heterogeneous.yaml
 ```
 
-The canonical configuration uses 5-s, 44.1-kHz segments, AdamW, BF16
-autocast, effective batch size 4, at most 200 epochs, and validation-only early
-stopping. Output checkpoints and histories are excluded from Git.
+The canonical configuration uses cross-channel edge features (`edge_features:
+xcov`), 5-s, 44.1-kHz segments, AdamW, BF16 autocast, effective batch size 4, at
+most 200 epochs, and validation-only early stopping. Training resumes from
+`latest.pt` with `--resume`. Output checkpoints and histories are excluded from
+Git. Loss ablations: `configs/girnet_heterogeneous_no_adj.yaml` and
+`configs/girnet_heterogeneous_no_hsic.yaml`; equal-size attention:
+`configs/attention_heterogeneous.yaml`.
 
 Controlled exchange variants use the same encoder and decoder:
 
@@ -121,19 +144,28 @@ Controlled exchange variants use the same encoder and decoder:
 
 ```bash
 python scripts/evaluate_convolutive.py \
-  --manifest paper_spl/convolutive/heterogeneous_v1/test.jsonl \
-  --checkpoint runs/convolutive_heterogeneous/girnet_bf16/best.pt \
+  --manifest paper_spl/convolutive/random_levels/test_random.jsonl \
+  --checkpoint runs/random_levels/girnet/best.pt \
   --output-dir evaluations/girnet
 
 python scripts/evaluate_graph_interventions.py \
-  --manifest paper_spl/convolutive/heterogeneous_v1/test.jsonl \
-  --checkpoint runs/convolutive_heterogeneous/girnet_bf16/best.pt \
+  --manifest paper_spl/convolutive/random_levels/test_random.jsonl \
+  --checkpoint runs/random_levels/girnet/best.pt \
   --output-dir evaluations/interventions
 
 python scripts/evaluate_graph_transpose_intervention.py \
-  --manifest paper_spl/convolutive/heterogeneous_v1/test.jsonl \
-  --checkpoint runs/convolutive_heterogeneous/girnet_bf16/best.pt \
+  --manifest paper_spl/convolutive/random_levels/test_random.jsonl \
+  --checkpoint runs/random_levels/girnet/best.pt \
   --output-dir evaluations/transpose_intervention
+```
+
+Graph-recovery metrics with song-level bootstrap intervals:
+
+```bash
+python scripts/analyze_heterogeneous_graph.py \
+  --manifest paper_spl/convolutive/random_levels/test_random.jsonl \
+  --predictions evaluations/girnet/predicted_adjacency.npy \
+  --output-dir evaluations/girnet/graph
 ```
 
 Evaluation provenance records checkpoint and manifest hashes, configuration,
@@ -153,10 +185,11 @@ python -m unittest discover -s tests -v
 ## Interpretation limits
 
 The learned graph is reliable for ranking directed paths, but its dB estimates
-are compressed and should not be treated as precision acoustic measurements.
+are compressed (slope about 0.64) and should be read as relative, not absolute,
+levels. Ground-truth paths come from simulated room responses only.
 Saraga scores are reference-free, model-derived descriptors rather than
-measured contamination percentages. The current implementation assumes four
-ordered channels and segment-constant paths.
+measured contamination percentages. The current implementation is trained for four
+ordered channels and segment-constant, broadband paths.
 
 ## Legacy implementation
 

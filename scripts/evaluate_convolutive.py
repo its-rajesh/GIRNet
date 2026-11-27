@@ -40,12 +40,15 @@ def aggregate(rows: list[dict]) -> dict:
             groups[f"subset/{subset}"] = [row for row in rows if row["source_subset"] == subset]
     for stem in sorted({row["stem"] for row in rows}):
         groups[f"stem/{stem}"] = [row for row in rows if row["stem"] == stem]
-    for level in sorted({row["bleed_level_db"] for row in rows}):
+    levels = sorted({row["bleed_level_db"] for row in rows})
+    if len(levels) > 12:  # continuous (i.i.d.) edge levels: no per-level groups
+        levels = []
+    for level in levels:
         groups[f"level/{level:g}dB"] = [row for row in rows if row["bleed_level_db"] == level]
     for rt60 in sorted({row["rt60_seconds"] for row in rows}):
         groups[f"rt60/{rt60:g}s"] = [row for row in rows if row["rt60_seconds"] == rt60]
     for stem in sorted({row["stem"] for row in rows}):
-        for level in sorted({row["bleed_level_db"] for row in rows}):
+        for level in levels:
             groups[f"stem_level/{stem}/{level:g}dB"] = [
                 row for row in rows if row["stem"] == stem and row["bleed_level_db"] == level
             ]

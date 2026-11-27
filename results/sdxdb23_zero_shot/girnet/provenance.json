@@ -1,0 +1,128 @@
+{
+ "bootstrap": {
+  "artist_sensitivity_replicates": 20000,
+  "method": "percentile complete-cluster resampling",
+  "seed": 1337,
+  "track_replicates": 20000
+ },
+ "checkpoint": {
+  "path": "runs/B_xcov/best.pt",
+  "sha256": "9705f3023a5e7bca2a0da54888b933d5b390bf55c03c6e6e855947c9849eced9"
+ },
+ "configuration_snapshot": {
+  "data": {
+   "dynamic_random_levels_train": true,
+   "kind": "convolutive",
+   "peak": 0.98,
+   "sample_rate": 44100,
+   "segment_samples": 220500,
+   "stems": [
+    "vocals",
+    "drums",
+    "bass",
+    "other"
+   ],
+   "test_manifest": "paper_spl/random_levels_study/manifests/test_random.jsonl",
+   "train_manifest": "paper_spl/random_levels_study/manifests/train_random.jsonl",
+   "val_manifest": "paper_spl/random_levels_study/manifests/val_random.jsonl"
+  },
+  "evaluation": {
+   "batch_size": 2,
+   "num_workers": 2,
+   "output_dir": "paper_spl/random_levels_study/runs/B_xcov/eval_unused",
+   "save_predictions": false
+  },
+  "loss": {
+   "adjacency_weight": 5.0,
+   "fft_sizes": [
+    512,
+    1024,
+    2048
+   ],
+   "hsic_max_frames": 64,
+   "hsic_weight": 0.01,
+   "identity_threshold_db": -35.0,
+   "identity_weight": 1.0,
+   "l1_weight": 1.0,
+   "mrstft_weight": 0.1,
+   "sisdr_weight": 1.0
+  },
+  "model": {
+   "attention_heads": 4,
+   "base_channels": 32,
+   "bottleneck_blocks": 4,
+   "channels": 4,
+   "depth": 4,
+   "edge_features": "xcov",
+   "edge_hidden": 128,
+   "kernel_size": 9,
+   "mode": "girnet"
+  },
+  "seed": 1337,
+  "training": {
+   "accumulation_steps": 2,
+   "amp": true,
+   "amp_dtype": "bfloat16",
+   "batch_size": 2,
+   "epochs": 200,
+   "grad_clip": 5.0,
+   "learning_rate": 0.0001,
+   "num_workers": 2,
+   "output_dir": "paper_spl/random_levels_study/runs/B_xcov",
+   "patience": 20,
+   "weight_decay": "1e-05"
+  }
+ },
+ "created_utc": "2026-11-24T23:51:21.113554+00:00",
+ "dataset": {
+  "artists": 33,
+  "excluded_source_estimates": 236,
+  "manifest": "paper_spl/external_moises_sdxdb23/manifest.jsonl",
+  "manifest_sha256": "7dc7257cbc0a9c490bc56ddf4a76328f561be955c6f64ee916ceef027489a058",
+  "mixtures": 970,
+  "reference_semantics": "uncorrupted MoisesDB fold; flags retained",
+  "sample_rate_hz": 44100,
+  "segment_duration_seconds": 5.0,
+  "songs": 194,
+  "source_order": [
+   "vocals",
+   "drums",
+   "bass",
+   "other"
+  ],
+  "valid_source_estimates": 3644
+ },
+ "evaluation": {
+  "metric_definitions": {
+   "effective_bleed_db": "10log10(residual energy / uncorrupted-target energy)",
+   "graph_burden": "sum of squared predicted off-diagonal receiver-row amplitudes",
+   "improvement": "output minus contaminated input per source estimate",
+   "si_sdr": "ordered mean-centered scale-invariant SDR",
+   "sir_sar": "ordered two-component least-squares projection onto target and observed SDX residual"
+  },
+  "minimum_target_rms_db": -50.0,
+  "pit": false,
+  "script_sha256": "0a34e624e5d489663c13251273b2519d40dae6de2cba852277fa747f1aabae39",
+  "script_version": "1.0.0",
+  "stereo_downmix": "arithmetic mean"
+ },
+ "evaluation_scope": "frozen zero-shot external SDXDB23_Bleeding evaluation",
+ "git_commit": null,
+ "model": {
+  "architecture_mode": "girnet",
+  "parameter_count": 15725218
+ },
+ "random_seed": 1337,
+ "schema_version": 1,
+ "software_versions": {
+  "cuda_build": "13.0",
+  "cudnn": 92000,
+  "numpy": "2.3.5",
+  "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.43",
+  "python": "3.13.9 | packaged by Anaconda, Inc. | (main, Oct 21 2025, 19:16:10) [GCC 11.2.0]",
+  "pyyaml": "6.0.3",
+  "scipy": "1.16.3",
+  "soundfile": "0.13.1",
+  "torch": "2.12.0+cu130"
+ }
+}

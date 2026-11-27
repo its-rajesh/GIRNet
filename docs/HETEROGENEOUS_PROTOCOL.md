@@ -1,4 +1,27 @@
-# Convolutive pilot protocol
+# Heterogeneous bleed protocol
+
+## Paper protocol: independent random per-edge levels
+
+Each mixture keeps the song, segment, and room bank of the heterogeneous
+manifests, but every one of its `C(C-1) = 12` directed paths receives an
+independent level `L_ij ~ U(-40, 0)` dB. Each off-diagonal response is rescaled
+to that norm ratio (formula below), keeping its delay and reflection structure.
+
+- training: `random_edge_levels: [-40, 0]`; levels are redrawn every epoch
+  (seeded by `render_seed` and the epoch) when `dynamic_random_levels_train: true`;
+- validation / test: one fixed draw per mixture (seeds 20261122 / 20261120).
+
+Build with `scripts/build_random_level_manifests.py`. A correct graph must rank
+the paths within each mixture, and no fixed level pattern can be memorized.
+
+An earlier version of the benchmark assigned the nine levels `{-40, ..., 0}` dB
+through nine balanced patterns, so every mixture contained the same nine levels.
+Models trained on it partly recognized the pattern (within-mixture correlation
+fell from 0.81 to 0.43 on independently drawn test levels). That grid test is
+still reported as a stress test (`results/musdb_heterogeneous/grid_test`).
+
+## Rendering
+
 
 This pilot validates data generation only. It is separate from the final
 training, validation, and test manifests and is not used for hyperparameter

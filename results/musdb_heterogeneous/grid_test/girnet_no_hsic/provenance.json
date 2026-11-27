@@ -1,0 +1,128 @@
+{
+ "bootstrap": {
+  "paired": true,
+  "replicates": 20000,
+  "seed": 1337,
+  "unit": "complete song/track"
+ },
+ "checkpoint": {
+  "path": "full/runs/girnet_no_hsic/best.pt",
+  "sha256": "d5564b30223124bb340a159b7341548a54115e5238fd9487c9486eda6e9abe1c"
+ },
+ "configuration_snapshot": {
+  "data": {
+   "dynamic_random_levels_train": true,
+   "kind": "convolutive",
+   "peak": 0.98,
+   "sample_rate": 44100,
+   "segment_samples": 220500,
+   "stems": [
+    "vocals",
+    "drums",
+    "bass",
+    "other"
+   ],
+   "test_manifest": "paper_spl/random_levels_study/manifests/test_random.jsonl",
+   "train_manifest": "paper_spl/random_levels_study/manifests/train_random.jsonl",
+   "val_manifest": "paper_spl/random_levels_study/manifests/val_random.jsonl"
+  },
+  "evaluation": {
+   "batch_size": 2,
+   "num_workers": 2,
+   "output_dir": "paper_spl/random_levels_study/full/evals/girnet_no_hsic/unused",
+   "save_predictions": false
+  },
+  "loss": {
+   "adjacency_weight": 5.0,
+   "fft_sizes": [
+    512,
+    1024,
+    2048
+   ],
+   "hsic_max_frames": 64,
+   "hsic_weight": 0.0,
+   "identity_threshold_db": -35.0,
+   "identity_weight": 1.0,
+   "l1_weight": 1.0,
+   "mrstft_weight": 0.1,
+   "sisdr_weight": 1.0
+  },
+  "model": {
+   "attention_heads": 4,
+   "base_channels": 32,
+   "bottleneck_blocks": 4,
+   "channels": 4,
+   "depth": 4,
+   "edge_features": "xcov",
+   "edge_hidden": 128,
+   "kernel_size": 9,
+   "mode": "girnet"
+  },
+  "seed": 1337,
+  "training": {
+   "accumulation_steps": 2,
+   "amp": true,
+   "amp_dtype": "bfloat16",
+   "batch_size": 2,
+   "epochs": 200,
+   "grad_clip": 5.0,
+   "learning_rate": 0.0001,
+   "num_workers": 2,
+   "output_dir": "paper_spl/random_levels_study/full/runs/girnet_no_hsic",
+   "patience": 20,
+   "weight_decay": "1e-05"
+  }
+ },
+ "dataset": {
+  "channels": 4,
+  "manifest": "paper_spl/convolutive/heterogeneous_v1/test.jsonl",
+  "manifest_sha256": "afd3e920f8ada90c670dbbfd05d2ffc9279964b3535fa8dd863381a9636bf618",
+  "mixtures": 4500,
+  "sample_rate_hz": 44100,
+  "segment_duration_seconds": 5.0,
+  "songs": 50,
+  "source_estimates": 18000,
+  "source_order": [
+   "vocals",
+   "drums",
+   "bass",
+   "other"
+  ],
+  "source_vocabulary": [
+   "vocals",
+   "drums",
+   "bass",
+   "other"
+  ],
+  "target": "diagonal RIR-filtered source"
+ },
+ "evaluation_scope": "full convolutive evaluation with disjoint official MUSDB18HQ songs and room bank",
+ "evaluation_script_sha256": "0b20923de1e3062b1da6fb48a99ae58ef0a1435bb27fd85bf0377603e959106a",
+ "git_commit": null,
+ "metric_definitions": {
+  "adjacency": "Twelve directed off-diagonal amplitudes are floored at -60 dB and compared in dB using Pearson correlation, MAE, and RMSE.",
+  "convolutive_sir_sar": "Ordered projection onto the 4 receiver-specific h_ij*s_j components.",
+  "improvement": "Calculated per source estimate as output metric minus contaminated-input metric before aggregation.",
+  "sar": "Ordered global source-projection SAR. The full four-source projection is compared with residual energy outside the clean-source subspace. This is not museval/BSS Eval v4.",
+  "si_sdr": "Ordered scale-invariant SDR. Target and estimate are independently mean-centered; the estimate is projected onto the fixed corresponding target; no PIT is used.",
+  "sir": "Ordered global source-projection SIR. A full-segment least-squares projection onto all clean ordered sources defines target and interference components. This is not museval/BSS Eval v4.",
+  "uncertainty": "Percentile 95% confidence intervals from complete-song cluster bootstrap resampling; all crops, levels, and source estimates belonging to each sampled song are retained."
+ },
+ "model": {
+  "architecture_mode": "girnet",
+  "parameter_count": 15725218
+ },
+ "schema_version": 1,
+ "seed": 1337,
+ "software_versions": {
+  "cuda_build": "13.0",
+  "cudnn": 92000,
+  "numpy": "2.3.5",
+  "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.43",
+  "python": "3.13.9 | packaged by Anaconda, Inc. | (main, Oct 21 2025, 19:16:10) [GCC 11.2.0]",
+  "pyyaml": "6.0.3",
+  "scipy": "1.16.3",
+  "soundfile": "0.13.1",
+  "torch": "2.12.0+cu130"
+ }
+}

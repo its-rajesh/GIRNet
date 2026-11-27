@@ -18,10 +18,15 @@ class ModelConfig:
     bottleneck_blocks: int = 4
     attention_heads: int = 4
     edge_hidden: int = 128
+    edge_features: str = "pooled"   # study: "pooled" (paper) or "xcov" (adds cross-channel covariance)
+    xcov_dim: int = 64
+    xcov_pool: int = 32
 
     def validate(self) -> None:
         if self.mode not in {"local", "tac", "attention", "girnet"}:
             raise ValueError(f"Unknown mode: {self.mode}")
+        if self.edge_features not in {"pooled", "xcov"}:
+            raise ValueError(f"Unknown edge_features: {self.edge_features}")
         if self.channels < 2:
             raise ValueError("GIRNet requires at least two ordered stems")
         if self.base_channels <= 0 or self.depth < 1:
@@ -153,11 +158,18 @@ class AttentionExchange(nn.Module):
 class GraphExchange(nn.Module):
     """Directed graph exchange with an independently estimable bleed matrix."""
 
-    def __init__(self, features: int, edge_hidden: int) -> None:
+    def __init__(self, features: int, edge_hidden: int, edge_features: str = "pooled",
+                 xcov_dim: int = 64, xcov_pool: int = 32) -> None:
         super().__init__()
+        self.edge_features = edge_features
+        self.xcov_pool = int(xcov_pool)
+        extra = 0
+        if edge_features == "xcov":
+            self.xcov_projection = nn.Conv1d(features, xcov_dim, 1)
+            extra = 3 * xcov_dim
         self.node_projection = nn.Sequential(nn.Linear(features * 2, features), nn.GELU())
         self.edge_network = nn.Sequential(
-            nn.Linear(features * 4 + 1, edge_hidden),
+            nn.Linear(features * 4 + 1 + extra, edge_hidden),
             nn.GELU(),
             nn.Linear(edge_hidden, edge_hidden),
             nn.GELU(),
@@ -176,9 +188,31 @@ class GraphExchange(nn.Module):
         sender = nodes.unsqueeze(1).expand(-1, channels, -1, -1)
         cosine = F.cosine_similarity(receiver, sender, dim=-1).unsqueeze(-1)
         pair = torch.cat((receiver, sender, torch.abs(receiver - sender), receiver * sender, cosine), dim=-1)
+        if self.edge_features == "xcov":
+            pair = torch.cat((pair, self.cross_covariance(h).to(pair.dtype)), dim=-1)
         adjacency = torch.sigmoid(self.edge_network(pair).squeeze(-1))
         eye = torch.eye(channels, device=h.device, dtype=h.dtype).unsqueeze(0)
         return adjacency * (1.0 - eye)
+
+    def cross_covariance(self, h: Tensor) -> Tensor:
+        """Per-pair temporal co-variation of projected, smoothed node features.
+
+        Returns (B, C, C, 3*d): correlation rho_ij, regression coefficient of node i on
+        node j (asinh-compressed; asymmetric), and log-variance ratio i/j.
+        """
+        batch, channels, features, frames = h.shape
+        with torch.autocast(device_type=h.device.type, enabled=False):
+            u = self.xcov_projection(h.float().reshape(batch * channels, features, frames))
+            u = F.avg_pool1d(u, self.xcov_pool, stride=max(1, self.xcov_pool // 2))
+            u = u.reshape(batch, channels, u.shape[1], u.shape[2])
+            u = u - u.mean(dim=-1, keepdim=True)
+            var = u.pow(2).mean(dim=-1) + 1e-6                       # (B, C, d)
+            cov = torch.einsum("bidt,bjdt->bijd", u, u) / u.shape[-1]  # (B, C, C, d)
+            var_i, var_j = var.unsqueeze(2), var.unsqueeze(1)
+            rho = cov / torch.sqrt(var_i * var_j)
+            beta = torch.asinh(cov / var_j)
+            ratio = torch.log(var_i) - torch.log(var_j)
+            return torch.cat((rho, beta, ratio), dim=-1)
 
     def forward(self, h: Tensor, adjacency_override: Tensor | None = None) -> tuple[Tensor, Tensor, Tensor]:
         batch, channels, features, frames = h.shape
@@ -215,7 +249,8 @@ class GIRNetSeparator(nn.Module):
         elif config.mode == "attention":
             self.exchange = AttentionExchange(features, config.attention_heads)
         else:
-            self.exchange = GraphExchange(features, config.edge_hidden)
+            self.exchange = GraphExchange(features, config.edge_hidden, config.edge_features,
+                                          config.xcov_dim, config.xcov_pool)
 
     def forward(self, mixture: Tensor, adjacency_override: Tensor | None = None) -> dict[str, Tensor]:
         if mixture.ndim != 3 or mixture.shape[1] != self.config.channels:

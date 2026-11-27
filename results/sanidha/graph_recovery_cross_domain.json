@@ -1,0 +1,77 @@
+{
+ "all_calibration_slopes_positive": true,
+ "calibrated": {
+  "mae_db": {
+   "ci95_high": 6.544209949097817,
+   "ci95_low": 5.668284575793578,
+   "independent_performances": 6,
+   "mean": 6.094312871951134
+  },
+  "order_accuracy": {
+   "ci95_high": 0.7925084175084174,
+   "ci95_low": 0.7406565656565655,
+   "independent_performances": 6,
+   "mean": 0.7661335578002245
+  },
+  "pearson": {
+   "ci95_high": 0.7636994376587868,
+   "ci95_low": 0.6520207289130172,
+   "independent_performances": 6,
+   "mean": 0.7081166891883844
+  },
+  "rmse_db": {
+   "ci95_high": 8.248422510493604,
+   "ci95_low": 7.0812315030311845,
+   "independent_performances": 6,
+   "mean": 7.656208042317894
+  },
+  "strongest_edge_accuracy": {
+   "ci95_high": 0.47222222222222227,
+   "ci95_low": 0.40740740740740744,
+   "independent_performances": 6,
+   "mean": 0.44074074074074077
+  }
+ },
+ "calibration": "global affine mapping in dB fit only on each fold's validation performance",
+ "directed_edges": 6480,
+ "mixtures": 540,
+ "performances": 6,
+ "raw": {
+  "mae_db": {
+   "ci95_high": 6.577473343938081,
+   "ci95_low": 5.5674901067177265,
+   "independent_performances": 6,
+   "mean": 6.084539153780422
+  },
+  "order_accuracy": {
+   "ci95_high": 0.7925084175084174,
+   "ci95_low": 0.7406565656565655,
+   "independent_performances": 6,
+   "mean": 0.7661335578002245
+  },
+  "pearson": {
+   "ci95_high": 0.7636994376587869,
+   "ci95_low": 0.6520207289130172,
+   "independent_performances": 6,
+   "mean": 0.7081166891883844
+  },
+  "rmse_db": {
+   "ci95_high": 8.275922486927612,
+   "ci95_low": 7.029098419467613,
+   "independent_performances": 6,
+   "mean": 7.6529180216651955
+  },
+  "strongest_edge_accuracy": {
+   "ci95_high": 0.47222222222222227,
+   "ci95_low": 0.40740740740740744,
+   "independent_performances": 6,
+   "mean": 0.44074074074074077
+  }
+ },
+ "source_order": [
+  "vocals",
+  "violin",
+  "mridangam",
+  "ghatam"
+ ]
+}

@@ -308,7 +308,10 @@ class ConvolutiveRenderDataset(Dataset):
         segment_samples: int = 220500,
         peak: float = 0.98,
         include_contributions: bool = False,
+        dynamic_random_levels: bool = False,
     ) -> None:
+        self.dynamic_random_levels = bool(dynamic_random_levels)
+        self.epoch = 0
         self.manifest_path = Path(manifest)
         with self.manifest_path.open(encoding="utf-8") as handle:
             self.entries = [json.loads(line) for line in handle if line.strip()]
@@ -352,6 +355,17 @@ class ConvolutiveRenderDataset(Dataset):
                 f"source_order/source_indices mismatch in row {index}: "
                 f"{source_order} versus {source_indices}"
             )
+        if "random_edge_levels" in entry:
+            # Study change: independent U(low, high) dB level per directed edge, redrawn
+            # every epoch when dynamic (training) and fixed otherwise.
+            low, high = (float(v) for v in entry["random_edge_levels"])
+            n = len(source_indices)
+            epoch_key = self.epoch if self.dynamic_random_levels else 0
+            rng = np.random.default_rng([int(entry["render_seed"]), int(epoch_key), 7919])
+            levels = np.zeros((n, n))
+            off = ~np.eye(n, dtype=bool)
+            levels[off] = rng.uniform(low, high, size=int(off.sum()))
+            entry = dict(entry, edge_levels_db=levels.tolist(), nominal_bleed_db=float(levels[off].mean()))
         if "edge_levels_db" in entry:
             effective, adjacency, actual_levels, _ = calibrate_rirs_from_levels(
                 raw_rirs, entry["edge_levels_db"],

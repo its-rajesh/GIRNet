@@ -1,0 +1,99 @@
+{
+ "protocol": "reference-free real-recording directed bleed demonstration",
+ "claim_boundary": "relative model-derived bleed burden and within-microphone attribution; not physical SIR or contamination percentage",
+ "source_order": [
+  "vocals",
+  "violin",
+  "mridangam",
+  "ghatam"
+ ],
+ "recordings": 46,
+ "concerts": 5,
+ "segments": 900,
+ "activity_threshold_dbfs": -50.0,
+ "ensemble": [
+  {
+   "fold": 0,
+   "path": "full/sanidha/runs/fold_00/best.pt",
+   "sha256": "75df005e390d014336fd56e3611170c4144bc143220869af5ade6c5205ca5cc6",
+   "calibration": [
+    1.0245185284979283,
+    0.4682738636922044,
+    true
+   ]
+  },
+  {
+   "fold": 1,
+   "path": "full/sanidha/runs/fold_01/best.pt",
+   "sha256": "17cff706c76eb9a21f7e3ae4af5336923afbaa3df24ccd4167f4416a543792dc",
+   "calibration": [
+    0.9789521933280695,
+    -1.1083919611701474,
+    true
+   ]
+  },
+  {
+   "fold": 2,
+   "path": "full/sanidha/runs/fold_02/best.pt",
+   "sha256": "201c72eae30c33b37048d4202db73d55285661390306bfd102f93080f2888690",
+   "calibration": [
+    1.1106406989839832,
+    1.0590531816599607,
+    true
+   ]
+  },
+  {
+   "fold": 3,
+   "path": "full/sanidha/runs/fold_03/best.pt",
+   "sha256": "b47566cc2cc1d0af3f3cbffb65feef4088e1948cc4bd1252ce3f97242b6f612d",
+   "calibration": [
+    0.8938788374541475,
+    -3.1143354013304116,
+    true
+   ]
+  },
+  {
+   "fold": 4,
+   "path": "full/sanidha/runs/fold_04/best.pt",
+   "sha256": "cf21832a339cede836361ba2f8c0a94e0f30d04ed29dae1f046b53b319fd8bbe",
+   "calibration": [
+    1.0297770455335882,
+    -0.3597656430312547,
+    true
+   ]
+  },
+  {
+   "fold": 5,
+   "path": "full/sanidha/runs/fold_05/best.pt",
+   "sha256": "281c9c1c8f11c04f744cb5a02e04d4f2a34d6e6bbb3a537ef02ec28e1bda4fd5",
+   "calibration": [
+    1.0815013514515681,
+    0.7370983777252115,
+    true
+   ]
+  }
+ ],
+ "manifest": {
+  "path": "paper_spl/external_carnatic/saraga/real_recordings.jsonl",
+  "sha256": "0f607f1e2522cbdd8a152b3ed293ca4ac32fa5325267ac78fe5bfc0e7fa6c464"
+ },
+ "calibration": {
+  "path": "full/sanidha/calibration_by_fold.csv",
+  "sha256": "ae3ff98e035f19af138d638bdd1513ffd15c4f19dced8eccb7e2eb2850f6a03e",
+  "method": "fold-specific global affine dB calibration fit on held-out Sanidha validation performances"
+ },
+ "bleed_burden_definition": "B_i=sum_{j!=i}(Ahat_ij^2)",
+ "relative_attribution_definition": "P_i<-j=Ahat_ij^2/sum_{k!=i}(Ahat_ik^2)",
+ "global_burden": {
+  "median": 0.037637777626514435,
+  "interquartile_range": [
+   0.026779859326779842,
+   0.0515459468588233
+  ]
+ },
+ "representative": {
+  "recording_id": "c9093a163392419e",
+  "segment_index": 396,
+  "recording": "Rama Rama Guna Seema"
+ }
+}
